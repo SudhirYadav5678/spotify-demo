@@ -14,19 +14,24 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
-    redirect();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      redirect();
+    });
+  }
+
+  Future<void> redirect() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const GetStartedPage()),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(body: Center(child: SvgPicture.asset(AppVectors.logo)));
-  }
-
-  Future<void> redirect() async {
-    await Future.delayed(const Duration(seconds: 2));
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (BuildContext context) => GetStarted()),
-    );
   }
 }
